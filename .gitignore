@@ -3,3 +3,6 @@
 AppDir
 *.AppImage
 /build/appimage/tools
+
+AGENTS.md
+AI-CONTEXT.md
