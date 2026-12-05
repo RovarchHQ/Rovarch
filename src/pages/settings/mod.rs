@@ -64,7 +64,10 @@ impl SettingsCategory {
     pub fn is_available(self, state: &AppState) -> bool {
         match self {
             Self::General | Self::Integration => true,
-            Self::Mods | Self::Vr => state.selected_client() == Client::Player,
+            Self::Mods => state.selected_client() == Client::Player,
+            Self::Vr => {
+                state.selected_client() == Client::Player && crate::backend::is_vr_supported()
+            }
             Self::Advanced => state.advanced_settings_visible(),
         }
     }

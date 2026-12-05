@@ -41,13 +41,12 @@ pub const ROVARCH_PREFIX: &str = "Rovarch";
 pub const ROSEMARY_DEFAULT_PREFIX: &str = "Rosemary default";
 
 const SAVE_DELAY_AFTER_LAST_CHANGE: Duration = Duration::from_millis(500);
-const SAVED_PROPERTIES: [&str; 43] = [
+const SAVED_PROPERTIES: [&str; 40] = [
     "launch-mode",
     "run-in-background",
     "discord-rich-presence",
     "auto-update",
     "app-language",
-    "runtime",
     "runner",
     "custom-runner-path",
     "prefix",
@@ -78,8 +77,6 @@ const SAVED_PROPERTIES: [&str; 43] = [
     "custom-mods",
     "hide-launcher-while-playing",
     "open-after-exit",
-    "show-playtime",
-    "playtime-seconds",
     "notify-server-location",
     "cpu-core-limit",
     "video-memory-mb",
@@ -93,24 +90,6 @@ const PROPERTIES_THAT_DECIDE_CAN_PLAY: [&str; 4] = [
     "runner",
 ];
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, glib::Enum, Serialize, Deserialize)]
-#[enum_type(name = "RovarchRuntime")]
-#[serde(rename_all = "lowercase")]
-pub enum Runtime {
-    #[default]
-    Rosemary,
-}
-
-impl Choice for Runtime {
-    const ALL: &'static [Self] = &[Self::Rosemary];
-
-    fn label(self) -> &'static str {
-        match self {
-            Self::Rosemary => "Rosemary",
-        }
-    }
-}
-
 #[derive(Serialize, Deserialize)]
 #[serde(default)]
 struct SavedSettings {
@@ -118,7 +97,6 @@ struct SavedSettings {
     run_in_background: bool,
     discord_rich_presence: bool,
     auto_update: bool,
-    runtime: Runtime,
     runner: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     custom_runner_path: String,
@@ -159,8 +137,6 @@ struct SavedSettings {
     custom_mods: bool,
     hide_launcher_while_playing: bool,
     open_after_exit: bool,
-    show_playtime: bool,
-    playtime_seconds: u64,
     notify_server_location: bool,
     cpu_core_limit: u32,
     video_memory_mb: u32,
@@ -177,7 +153,6 @@ impl Default for SavedSettings {
             run_in_background: false,
             discord_rich_presence: false,
             auto_update: true,
-            runtime: Runtime::default(),
             runner: ROVARCH_RUNNER.to_owned(),
             custom_runner_path: String::new(),
             prefix: ROVARCH_PREFIX.to_owned(),
@@ -210,8 +185,6 @@ impl Default for SavedSettings {
             custom_mods: true,
             hide_launcher_while_playing: false,
             open_after_exit: true,
-            show_playtime: true,
-            playtime_seconds: 0,
             notify_server_location: false,
             cpu_core_limit: 0,
             video_memory_mb: 0,
@@ -254,8 +227,6 @@ mod imp {
         auto_update: Cell<bool>,
         #[property(get, set, builder(AppLanguage::default()))]
         app_language: Cell<AppLanguage>,
-        #[property(get, set, builder(Runtime::default()))]
-        runtime: Cell<Runtime>,
         #[property(get, set)]
         runner: RefCell<String>,
         #[property(get, set)]
@@ -330,10 +301,6 @@ mod imp {
         hide_launcher_while_playing: Cell<bool>,
         #[property(get, set)]
         open_after_exit: Cell<bool>,
-        #[property(get, set)]
-        show_playtime: Cell<bool>,
-        #[property(get, set)]
-        playtime_seconds: Cell<u64>,
         #[property(get, set)]
         notify_server_location: Cell<bool>,
         #[property(get, set)]
@@ -436,7 +403,6 @@ impl AppState {
             .property("discord-rich-presence", settings.discord_rich_presence)
             .property("auto-update", settings.auto_update)
             .property("app-language", settings.app_language)
-            .property("runtime", settings.runtime)
             .property("runner", settings.runner)
             .property("custom-runner-path", settings.custom_runner_path)
             .property("available-runners", vec![ROVARCH_RUNNER.to_owned()])
@@ -483,8 +449,6 @@ impl AppState {
                 settings.hide_launcher_while_playing,
             )
             .property("open-after-exit", settings.open_after_exit)
-            .property("show-playtime", settings.show_playtime)
-            .property("playtime-seconds", settings.playtime_seconds)
             .property("notify-server-location", settings.notify_server_location)
             .property("cpu-core-limit", settings.cpu_core_limit)
             .property("video-memory-mb", settings.video_memory_mb)
@@ -663,7 +627,6 @@ impl AppState {
             discord_rich_presence: self.discord_rich_presence(),
             auto_update: self.auto_update(),
             app_language: self.app_language(),
-            runtime: self.runtime(),
             runner: self.runner(),
             custom_runner_path: self.custom_runner_path(),
             prefix: self.prefix(),
@@ -696,8 +659,6 @@ impl AppState {
             custom_mods: self.custom_mods(),
             hide_launcher_while_playing: self.hide_launcher_while_playing(),
             open_after_exit: self.open_after_exit(),
-            show_playtime: self.show_playtime(),
-            playtime_seconds: self.playtime_seconds(),
             notify_server_location: self.notify_server_location(),
             cpu_core_limit: self.cpu_core_limit(),
             video_memory_mb: self.video_memory_mb(),
@@ -873,7 +834,6 @@ mod tests {
         assert!(settings.show_menu_bar);
         assert_eq!(settings.vr_render_scale, DEFAULT_VR_RENDER_SCALE);
         assert!(settings.custom_mods);
-        assert!(settings.show_playtime);
     }
 
     #[test]

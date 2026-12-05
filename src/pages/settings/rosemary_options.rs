@@ -22,6 +22,18 @@ pub fn graphics_group(state: &AppState) -> adw::PreferencesGroup {
         .sync_create()
         .build();
 
+    let group = adw::PreferencesGroup::builder()
+        .title(tr("Graphics"))
+        .description(tr("Rosemary options for how Roblox draws to the screen."))
+        .build();
+    group.add(&renderer_row);
+    group.add(&refresh_rate_row(state));
+    group.add(&mangohud_row(state));
+
+    group
+}
+
+pub fn advanced_graphics_group(state: &AppState) -> adw::PreferencesGroup {
     let presentation_mode_row =
         choice_row::<PresentationMode>(state, "presentation-mode", "Vulkan presentation mode");
     presentation_mode_row.set_subtitle(&tr(
@@ -47,15 +59,10 @@ pub fn graphics_group(state: &AppState) -> adw::PreferencesGroup {
         .build();
 
     let group = adw::PreferencesGroup::builder()
-        .title(tr("Graphics"))
-        .description(tr("Rosemary options for how Roblox draws to the screen."))
+        .title(tr("Graphics tuning"))
         .build();
-    group.add(&renderer_row);
     group.add(&presentation_mode_row);
     group.add(&swap_interval_row);
-    group.add(&refresh_rate_row(state));
-    group.add(&mangohud_row(state));
-
     group
 }
 

@@ -34,15 +34,17 @@ pub fn general_section(state: &AppState) -> gtk::Box {
     advanced_row.set_subtitle(&tr("Only enable if you know what you're doing."));
 
     group.add(&launcher_version_row(state));
-    let auto_update_row = switch_row(
-        state,
-        "auto-update",
-        tr("Install updates automatically").as_str(),
-    );
-    auto_update_row.set_subtitle(&tr(
-        "Downloads new Rovarch versions and installs them when it closes",
-    ));
-    group.add(&auto_update_row);
+    if crate::backend::can_update_itself() {
+        let auto_update_row = switch_row(
+            state,
+            "auto-update",
+            tr("Install updates automatically").as_str(),
+        );
+        auto_update_row.set_subtitle(&tr(
+            "Downloads new Rovarch versions and installs them when it closes",
+        ));
+        group.add(&auto_update_row);
+    }
     group.add(&launch_mode_row);
     group.add(&run_in_background_row);
     group.add(&advanced_row);

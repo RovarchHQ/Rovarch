@@ -23,7 +23,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 const LOG_FILE: &str = "roblox.log";
 const FORCE_STOP_DELAY: Duration = Duration::from_secs(10);
@@ -103,7 +103,6 @@ fn run(
         .process_group(0);
     cpu_limit::limit(&mut command, state.cpu_core_limit());
     end_when_launcher_ends(&mut command);
-    let started_at = Instant::now();
 
     let mut child = command
         .spawn()
@@ -133,7 +132,6 @@ fn run(
         RUNNING_ROBLOX.replace(None);
         let crashed = !exited_cleanly && !state.stopping();
         if client == Client::Player {
-            state.set_playtime_seconds(state.playtime_seconds() + started_at.elapsed().as_secs());
             report_mods_set_aside(&state, crashed);
         }
         state.set_stopping(false);

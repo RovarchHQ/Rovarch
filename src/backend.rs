@@ -341,6 +341,10 @@ pub fn can_update_itself() -> bool {
     updater::can_update_itself()
 }
 
+pub fn is_vr_supported() -> bool {
+    vr::is_supported()
+}
+
 pub fn hardware_report() -> String {
     diagnostics::hardware_report()
 }

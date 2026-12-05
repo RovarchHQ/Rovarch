@@ -49,6 +49,10 @@ struct ScannedBinary {
     supports_vr: bool,
 }
 
+pub fn is_supported() -> bool {
+    !VR_LIBRARY.is_empty()
+}
+
 pub struct VrSettings {
     mirror: bool,
     render_scale: u32,
