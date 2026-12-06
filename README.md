@@ -1,15 +1,23 @@
-<p align="center">
-  <img src="assets/branding/rovarch-logo.png" width="160" alt="Rovarch">
-</p>
+<div align="center">
 
-<p align="center">
-  A Linux launcher for Roblox Player and Studio, powered by Rovarch CORE.
-</p>
-<p align="center">
-  <a href="https://github.com/RovarchHQ/Rovarch/releases/latest"><img src="https://img.shields.io/github/v/release/RovarchHQ/Rovarch?color=E5484D&label=release" alt="Release"></a>
-  <a href="https://github.com/RovarchHQ/Rovarch/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
-  <a href="https://github.com/RovarchHQ/rovarch-core"><img src="https://img.shields.io/badge/core-Rovarch_CORE-5865F2" alt="Rovarch CORE"></a>
-</p>
+<a href="https://github.com/RovarchHQ/Rovarch">
+  <img src="assets/branding/rovarch-logo.png" width="160" alt="Rovarch" />
+</a>
+
+<p>&nbsp;</p>
+
+**Linux Launcher for Roblox Player and Studio — Powered by Rovarch CORE**
+
+[![Release](https://img.shields.io/github/v/release/RovarchHQ/Rovarch?style=flat&color=E5484D&label=Release)](https://github.com/RovarchHQ/Rovarch/releases/latest)
+[![Rovarch CORE](https://img.shields.io/badge/Core-Rovarch_CORE-5865F2?style=flat)](https://github.com/RovarchHQ/rovarch-core)
+[![Rust](https://img.shields.io/badge/Rust-GTK4_%26_libadwaita-1A2332?style=flat&logo=rust&logoColor=white)](./Cargo.toml)
+[![License](https://img.shields.io/badge/License-GPL--3.0-1A2332?style=flat)](https://github.com/RovarchHQ/Rovarch/blob/main/LICENSE)
+
+[Releases](https://github.com/RovarchHQ/Rovarch/releases) · [Repository](https://github.com/RovarchHQ/Rovarch) · [Rovarch CORE](https://github.com/RovarchHQ/rovarch-core)
+
+</div>
+
+---
 
 ## About
 
